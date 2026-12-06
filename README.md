@@ -1,8 +1,6 @@
 # Discord-phoenix-proxy
 
-快速启动一个带代理的 Discord Phoenix 进程。
-
-Phoenix 是 Discord 全客户端 Rust 重写计划的代号（桌面端弃用 Electron / Chromium / Node.js，改用 GPUI 渲染）。常见的 Discord 代理方案要复制 `version.dll` 靠侧加载去 hook `updater.node`——Phoenix 里没有这个模块。本项目直接用 Phoenix 原生的 `--proxy-server=` 参数和环境变量启动，**无需复制 version.dll、无需修改快捷方式、不修改客户端目录**。
+启动一个带代理的Discord进程。
 
 一个 exe + 一个配置文件。
 
