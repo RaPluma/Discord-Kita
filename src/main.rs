@@ -234,7 +234,7 @@ fn load_config(path: &Path) -> Result<Config, String> {
         .get("exe_name")
         .map(|v| v.trim().to_string())
         .filter(|v| !v.is_empty())
-        .unwrap_or_else(|| "DiscordDevelopment.exe".to_string());
+        .unwrap_or_else(|| "Discord.exe".to_string());
     let no_proxy = map
         .get("no_proxy")
         .map(|v| v.trim().to_string())
