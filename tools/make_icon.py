@@ -89,7 +89,7 @@ def main():
         print(f"  wrote icon_{n}.png")
 
     # Pack the ICO; -c:v png keeps the 256px frame compressed.
-    ico = os.path.join(out_dir, "phoenix-proxy.ico")
+    ico = os.path.join(out_dir, "discord-kita.ico")
     args = []
     for n in SIZES:
         args += ["-i", os.path.join(out_dir, f"icon_{n}.png")]

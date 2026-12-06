@@ -1,9 +1,9 @@
-// Phoenix launcher: process-level proxy for the Discord Phoenix (Rust/GPUI) client.
+// Discord Kita: process-level proxy launcher for the Discord desktop client.
 //
 // Self-contained: no DLL injection, no Python, no helper scripts. It reads a
 // config file next to the executable, cold-starts Discord with proxy
 // environment variables plus --proxy-server, then reveals the main window
-// (Phoenix hides it into the tray instead of minimizing, and remembers that).
+// (Discord hides it into the tray instead of minimizing, and remembers that).
 
 #![windows_subsystem = "windows"]
 
@@ -114,20 +114,20 @@ fn message_box(text: &str, caption: &str, flags: u32) {
 
 // -------------------------------------------------------------------- config
 
-const CONFIG_NAME: &str = "phoenix.toml";
-const LOG_NAME: &str = "Discord-phoenix-proxy.log";
+const CONFIG_NAME: &str = "kita.toml";
+const LOG_NAME: &str = "Discord-Kita.log";
 
-const CONFIG_TEMPLATE: &str = r#"# Discord-phoenix-proxy 配置文件
+const CONFIG_TEMPLATE: &str = r#"# Discord Kita 配置文件
 # 修改后保存即可生效，不需要重新编译。
 
 # 代理地址。省略协议时按 http:// 处理，例如 socks5://127.0.0.1:1080
 proxy = "127.0.0.1:7897"
 
-# Discord Phoenix 安装目录
-discord_dir = 'D:\Program Files\discord-phoenix'
+# Discord 安装目录，可用 %LOCALAPPDATA% 之类的环境变量
+discord_dir = '%LOCALAPPDATA%\Discord'
 
 # 要启动的可执行文件名
-exe_name = "DiscordDevelopment.exe"
+exe_name = "Discord.exe"
 
 # 这些地址不走代理
 no_proxy = "localhost,127.0.0.1,::1"
@@ -144,6 +144,37 @@ impl Config {
     fn exe_path(&self) -> PathBuf {
         self.discord_dir.join(&self.exe_name)
     }
+}
+
+/// Expand `%VAR%` references so a config can use e.g. `%LOCALAPPDATA%\Discord`.
+/// Unknown variables are left as written so the error message stays readable.
+fn expand_env(value: &str) -> String {
+    let mut out = String::with_capacity(value.len());
+    let mut rest = value;
+    while let Some(start) = rest.find('%') {
+        out.push_str(&rest[..start]);
+        let after = &rest[start + 1..];
+        match after.find('%') {
+            Some(end) => {
+                let name = &after[..end];
+                match std::env::var(name) {
+                    Ok(v) => out.push_str(&v),
+                    Err(_) => {
+                        out.push('%');
+                        out.push_str(name);
+                        out.push('%');
+                    }
+                }
+                rest = &after[end + 1..];
+            }
+            None => {
+                out.push_str(&rest[start..]);
+                return out;
+            }
+        }
+    }
+    out.push_str(rest);
+    out
 }
 
 /// Minimal `key = value` reader. Supports `#` comments and single or double
@@ -198,7 +229,7 @@ fn load_config(path: &Path) -> Result<Config, String> {
     }
     let proxy = proxy.trim_end_matches('/').to_string();
 
-    let discord_dir = PathBuf::from(get("discord_dir")?);
+    let discord_dir = PathBuf::from(expand_env(&get("discord_dir")?));
     let exe_name = map
         .get("exe_name")
         .map(|v| v.trim().to_string())
@@ -317,7 +348,7 @@ fn find_windows(exe_name: &str) -> Vec<(Hwnd, String)> {
 
 /// Show the window, un-minimize it and pull it to the foreground.
 ///
-/// Phoenix hides its main window into the tray rather than minimizing it, so
+/// Discord hides its main window into the tray rather than minimizing it, so
 /// SW_SHOW is needed for the hidden case; SW_RESTORE handles the minimized
 /// case. The ALT tap releases Windows' foreground lock.
 fn reveal_window(hwnd: Hwnd) {
@@ -337,7 +368,7 @@ fn reveal_window(hwnd: Hwnd) {
 
 /// Poll until a Discord window appears, then reveal the best candidate.
 ///
-/// Phoenix owns several top-level windows: the real main window plus hidden
+/// Discord owns several top-level windows: the real main window plus hidden
 /// helpers and "Default IME" input-method windows. Only the main window is
 /// worth revealing, so helpers are filtered out by title.
 fn wake_window(exe_name: &str, timeout: Duration, console: &mut Console) -> bool {
@@ -425,7 +456,7 @@ fn main() {
         Ok(c) => c,
         Err(msg) => {
             console.say(&format!("[error] {msg}"));
-            message_box(&msg, "Phoenix Launcher", MB_ICONINFO);
+            message_box(&msg, "Discord Kita", MB_ICONINFO);
             std::process::exit(1);
         }
     };
@@ -444,7 +475,7 @@ fn main() {
         console.say("[info] Discord 已在运行，只唤醒窗口");
     } else if let Err(msg) = spawn_discord(&cfg, &mut console) {
         console.say(&format!("[error] {msg}"));
-        message_box(&msg, "Phoenix Launcher", MB_ICONERROR);
+        message_box(&msg, "Discord Kita", MB_ICONERROR);
         std::process::exit(1);
     }
 
@@ -461,6 +492,6 @@ fn main() {
             cfg.exe_name
         );
         console.say(&format!("[warn] {msg}"));
-        message_box(&msg, "Phoenix Launcher", MB_ICONINFO);
+        message_box(&msg, "Discord Kita", MB_ICONINFO);
     }
 }

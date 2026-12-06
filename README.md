@@ -1,26 +1,28 @@
-# Discord-phoenix-proxy
+# Discord Kita
 
 启动一个带代理的Discord进程。
 
 一个 exe + 一个配置文件。
 
+Electron 版和新的 Rust 版客户端都能用：两者都认 Chromium 的 `--proxy-server=` 参数，所以不需要复制 `version.dll`、不需要改快捷方式、也不修改客户端目录。
+
 ### 开始使用
 
-下载 Release 后，把 `Discord-phoenix-proxy.exe` 和 `phoenix.example.toml` 放到**任意目录**，把后者改名为 `phoenix.toml`，修改里面的代理地址和 Discord 目录，然后启动 `Discord-phoenix-proxy.exe`。
+下载 Release 后，把 `Discord-Kita.exe` 和 `kita.example.toml` 放到**任意目录**，把后者改名为 `kita.toml`，修改里面的代理地址和 Discord 目录，然后启动 `Discord-Kita.exe`。
 
-- Phoenix 未运行：带代理参数冷启动
-- Phoenix 已在运行：**不重启**，只把窗口唤醒置前（Phoenix 关闭窗口时会隐藏到系统托盘并记住这个状态）
+- Discord 未运行：带代理参数冷启动
+- Discord 已在运行：**不重启**，只把窗口唤醒置前（Discord 关闭窗口时会隐藏到系统托盘并记住这个状态）
 
 #### 配置例子
 
 ```toml
 proxy = "127.0.0.1:7897"
-discord_dir = 'D:\Program Files\discord-phoenix'
-exe_name = "DiscordDevelopment.exe"
+discord_dir = '%LOCALAPPDATA%\Discord'
+exe_name = "Discord.exe"
 no_proxy = "localhost,127.0.0.1,::1"
 ```
 
-改完保存即可，不需要重新编译。首次运行找不到配置文件时会自动生成一份模板。
+`discord_dir` 指向安装目录，目录里要有 `exe_name` 指定的文件。Electron 版装在 `%LOCALAPPDATA%\Discord`（可用环境变量），`exe_name` 是 `Discord.exe`；其他版本按实际目录和文件名填。改完保存即可，不需要重新编译；首次运行找不到配置文件时会自动生成一份模板。
 
 #### 代理格式例子
 
@@ -30,20 +32,20 @@ socks5://127.0.0.1:1080
 127.0.0.1:7897
 ```
 
-省略协议时按 `http://` 处理，其余写法原样传给 Phoenix。本项目不做本地协议转换，带账号密码的代理是否可用取决于 Phoenix 自身。
+省略协议时按 `http://` 处理，其余写法原样传给 Discord。本项目不做本地协议转换，带账号密码的代理是否可用取决于客户端自身。
 
 ### 开机启动
 
-你可以按下 `Win+R` 输入 `shell:startup` 回车，按住 `Alt` 键拖动 `Discord-phoenix-proxy.exe` 到此目录中实现开机启动。
+你可以按下 `Win+R` 输入 `shell:startup` 回车，按住 `Alt` 键拖动 `Discord-Kita.exe` 到此目录中实现开机启动。
 
 ### 调试
 
 ```
-Discord-phoenix-proxy.exe --dry-run    # 只解析配置，不启动进程
-Discord-phoenix-proxy.exe --verbose    # 输出诊断信息
+Discord-Kita.exe --dry-run    # 只解析配置，不启动进程
+Discord-Kita.exe --verbose    # 输出诊断信息
 ```
 
-诊断信息写在 exe 同目录的 `Discord-phoenix-proxy.log`。
+诊断信息写在 exe 同目录的 `Discord-Kita.log`。
 
 ### 已知边界
 

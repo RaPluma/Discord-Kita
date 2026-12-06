@@ -1,12 +1,12 @@
 [package]
-name = "Discord-phoenix-proxy"
+name = "Discord-Kita"
 version = "1.0.0"
 edition = "2021"
-description = "Self-contained launcher for the Discord Phoenix (Rust/GPUI) client with process-level proxy"
+description = "Self-contained launcher that starts the Discord desktop client with a process-level proxy"
 build = "build.rs"
 
 [[bin]]
-name = "Discord-phoenix-proxy"
+name = "Discord-Kita"
 path = "src/main.rs"
 
 [build-dependencies]

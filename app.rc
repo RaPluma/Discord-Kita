@@ -1,6 +1,6 @@
 #define IDI_APP_ICON 1
 
-IDI_APP_ICON ICON "assets/phoenix-proxy.ico"
+IDI_APP_ICON ICON "assets/discord-kita.ico"
 
 1 VERSIONINFO
 FILEVERSION    1,0,0,0
@@ -15,11 +15,11 @@ BEGIN
     BEGIN
         BLOCK "080404b0"
         BEGIN
-            VALUE "FileDescription", "Discord Phoenix Proxy Launcher"
+            VALUE "FileDescription", "Discord Kita"
             VALUE "FileVersion",     "1.0.0.0"
-            VALUE "InternalName",    "Discord-phoenix-proxy"
-            VALUE "OriginalFilename","Discord-phoenix-proxy.exe"
-            VALUE "ProductName",     "Discord Phoenix Proxy Launcher"
+            VALUE "InternalName",    "Discord-Kita"
+            VALUE "OriginalFilename","Discord-Kita.exe"
+            VALUE "ProductName",     "Discord Kita"
             VALUE "ProductVersion",  "1.0.0.0"
         END
     END
