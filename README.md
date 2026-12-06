@@ -1,6 +1,6 @@
 # Discord-phoenix-proxy
 
-给 Discord 官方 Rust 新客户端 **Phoenix** 用的进程级代理启动器。
+给 Discord 全客户端 Rust 重写计划 **Phoenix** 的桌面版用的进程级代理启动器。
 
 一个 exe + 一个配置文件，双击即用。**不需要** DLL 注入、不需要 Python、不需要 bat，也不修改客户端目录。
 
@@ -14,7 +14,12 @@
 
 ## 为什么需要它
 
-Phoenix 是 Discord 用 Rust 重写的新桌面客户端（GPUI 渲染），已经弃用 Electron / Chromium / Node.js。常见的 Discord 代理方案靠 `version.dll` 侧加载去 hook `updater.node` 读取环境变量的行为——Phoenix 里没有这个模块，那类方案全部失效。
+**Phoenix 是 Discord 官方推进的全客户端 Rust 重写计划的代号**，覆盖桌面端和移动端：
+
+- 桌面端弃用 Electron / Chromium / Node.js，改用 Zed 团队的 **GPUI** 做 GPU 加速渲染
+- 移动端弃用 React Native，改用原生 iOS / Android 视图，与桌面端共享同一个 Rust 核心
+
+也就是说 Phoenix 构建里没有 Electron、没有 Chromium、没有 Node.js。常见的 Discord 代理方案靠 `version.dll` 侧加载去 hook `updater.node` 读取环境变量的行为——Phoenix 里没有这个模块，那类方案全部失效。
 
 Phoenix 自己原生支持代理，入口有两个：
 
