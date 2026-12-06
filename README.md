@@ -4,7 +4,7 @@
 
 一个 exe + 一个配置文件。
 
-Electron 版和新的 Rust 版客户端都能用：两者都认 Chromium 的 `--proxy-server=` 参数，所以不需要复制 `version.dll`、不需要改快捷方式、也不修改客户端目录。
+Electron 版和新的 Rust 版客户端都能用：两者都支持 `--proxy-server=` 这个命令行参数（名字源自 Chromium，Electron 版由 Chromium 实现，Rust 版是自研网络栈实现的同名参数），所以不需要复制 `version.dll`、不需要改快捷方式、也不修改客户端目录。
 
 ### 开始使用
 
