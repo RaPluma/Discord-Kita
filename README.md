@@ -8,7 +8,7 @@ Electron 版和新的 Rust 版客户端都能用：两者都认 Chromium 的 `--
 
 ### 开始使用
 
-下载 Release 后，把 `Discord-Kita.exe` 和 `kita.example.toml` 放到**任意目录**，把后者改名为 `kita.toml`，修改里面的代理地址和 Discord 目录，然后启动 `Discord-Kita.exe`。
+下载 Release 后，把 `Discord-Kita.exe` 和 `config.example.toml` 放到**任意目录**，把后者改名为 `config.toml`，修改里面的代理地址和 Discord 目录，然后启动 `Discord-Kita.exe`。
 
 - Discord 未运行：带代理参数冷启动
 - Discord 已在运行：**不重启**，只把窗口唤醒置前（Discord 关闭窗口时会隐藏到系统托盘并记住这个状态）

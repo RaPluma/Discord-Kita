@@ -114,7 +114,7 @@ fn message_box(text: &str, caption: &str, flags: u32) {
 
 // -------------------------------------------------------------------- config
 
-const CONFIG_NAME: &str = "kita.toml";
+const CONFIG_NAME: &str = "config.toml";
 const LOG_NAME: &str = "Discord-Kita.log";
 
 const CONFIG_TEMPLATE: &str = r#"# Discord Kita 配置文件
