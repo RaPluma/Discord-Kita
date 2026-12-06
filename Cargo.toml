@@ -1,0 +1,19 @@
+[package]
+name = "Discord-phoenix-proxy"
+version = "1.0.0"
+edition = "2021"
+description = "Self-contained launcher for the Discord Phoenix (Rust/GPUI) client with process-level proxy"
+build = "build.rs"
+
+[[bin]]
+name = "Discord-phoenix-proxy"
+path = "src/main.rs"
+
+[build-dependencies]
+embed-resource = "3"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+panic = "abort"

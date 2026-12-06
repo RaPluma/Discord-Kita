@@ -1,0 +1,18 @@
+# Rust 构建产物
+/target
+
+# 本地交付目录（exe + 本机配置），exe 通过 Release 分发
+/dist
+
+# 旧方案的配置留档
+/backup
+
+# 本机配置（含本地路径与端口），不入库
+phoenix.toml
+
+# 运行时日志
+*.log
+
+# Python 缓存
+__pycache__/
+*.pyc
