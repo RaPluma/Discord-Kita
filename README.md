@@ -68,15 +68,15 @@ cargo build --release
 
 ## 图标
 
-图标是黑色圆盘 + 白色 Discord 标志，源文件在 `assets/`。
+图标是一张人物立绘，裁成圆角方形（Windows 11 应用图标形状），各尺寸帧在 `assets/`。
 
 重新生成（需要 Python 3 和 ffmpeg，环境里没有 Pillow，所以 PNG 编解码是手写的）：
 
 ```powershell
-python tools/make_icon.py <logo.png> assets
+python tools/make_icon.py <art.jpg> assets
 ```
 
-`tools/make_icon.py` 负责几何部分（圆盘、距离场、合成），缩放和 ICO 打包交给 ffmpeg。打包时必须带 `-c:v png`，否则 256 帧会存成未压缩 BMP，ICO 会从约 31 KB 涨到 285 KB。
+`tools/make_icon.py` 负责几何部分（居中裁方、圆角距离场遮罩），缩放和 ICO 打包交给 ffmpeg。打包时必须带 `-c:v png`，否则 256 帧会存成未压缩 BMP，ICO 会从约 89 KB 涨到 285 KB。
 
 ## 目录结构
 
